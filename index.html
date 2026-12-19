@@ -1,100 +1,187 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="no">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0e10">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="PULSE">
-<title>PULSE – Train smarter. Recover better.</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10131b">
+<title>PULSE – Training & Recovery</title>
 <style>
-:root{--bg:#0b0e10;--panel:#14191d;--panel2:#1b2227;--line:#293238;--text:#f3f6f5;--muted:#9ba8aa;--lime:#c6f36b;--danger:#ff8b80;--radius:19px}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:760px;margin:auto;min-height:100vh;padding:0 16px 100px}.top{padding:24px 2px 16px;display:flex;justify-content:space-between;align-items:center}.brand{font-weight:900;letter-spacing:3px;font-size:23px}.brand span{color:var(--lime)}.eyebrow{color:var(--muted);font-size:11px;letter-spacing:1.5px;text-transform:uppercase}.status{border:1px solid var(--line);border-radius:30px;padding:6px 10px;color:var(--muted);font-size:11px}.hero{padding:24px;border-radius:25px;background:linear-gradient(135deg,#202b2b,#141a1d 70%);border:1px solid #34403b;margin:8px 0 20px}.hero h1{font-size:30px;line-height:1.1;margin:8px 0}.hero p{color:#bdc7c2;margin:8px 0 18px}.accent{color:var(--lime)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px}.card h2,.card h3{margin:0 0 10px}.card h2{font-size:18px}.card h3{font-size:15px}.muted{color:var(--muted)}.small{font-size:12px}.metric{font-size:28px;font-weight:800;margin-top:4px}.section{display:none}.section.active{display:block}.section-title{font-size:25px;margin:14px 0 4px}.tabs{position:fixed;bottom:0;left:0;right:0;background:rgba(12,16,18,.96);backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}.tabs-inner{display:flex;width:min(760px,100%);justify-content:space-around}.tab{border:0;background:none;color:var(--muted);font-size:11px;padding:6px 8px;display:flex;flex-direction:column;align-items:center;gap:3px}.tab b{font-size:19px;font-weight:500}.tab.active{color:var(--lime)}.btn{border:0;border-radius:13px;background:var(--lime);color:#11170c;font-weight:800;padding:11px 15px}.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.btn.ghost{background:transparent;color:var(--lime);border:1px solid #556442}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.field{margin:10px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;background:#0e1316;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:11px;outline:none}.field textarea{min-height:80px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--lime)}.pill{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:5px 9px;color:var(--muted);font-size:11px;margin:2px}.list{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.list:last-child{border:0}.chat{height:310px;overflow:auto;background:#0e1316;border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}.bubble{padding:10px 12px;border-radius:14px;margin:8px 0;max-width:90%;white-space:pre-wrap}.bot{background:#20292b;color:#eaf0eb}.user{background:#344321;color:white;margin-left:auto}.notice{border-left:3px solid var(--lime);padding:10px 12px;background:#171f19;border-radius:8px;color:#d5dfd4;font-size:12px;margin:12px 0}.notice.warn{border-color:var(--danger);background:#241817}.bodymap{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.bodymap button{background:#1a2225;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:12px 5px}.bodymap button.selected{border-color:var(--lime);color:var(--lime);background:#202a1a}.empty{padding:18px;text-align:center;color:var(--muted)}.hide{display:none!important}footer{color:#718080;text-align:center;font-size:11px;padding:18px 0 0}
-@media(min-width:600px){.hero h1{font-size:38px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+:root{--bg:#10131b;--panel:#1a202c;--panel2:#222b39;--text:#f4f6fa;--muted:#9ba8bb;--blue:#70a7ff;--green:#70d6a0;--red:#ff8585}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:25px 20px 15px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:900;letter-spacing:3px}
+.logo span{color:var(--blue)}
+main{padding:10px 18px 100px;max-width:700px;margin:auto}
+h1{font-size:27px;margin:12px 0 5px}
+h2{font-size:19px;margin:0 0 14px}
+p{color:var(--muted);line-height:1.5}
+.card{background:var(--panel);border:1px solid #293243;border-radius:17px;padding:17px;margin:13px 0}
+.hero{background:linear-gradient(135deg,#233b60,#182334);padding:23px;border-radius:20px;margin:10px 0 20px}
+.hero p{color:#c7d7ee}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:var(--panel);border-radius:15px;padding:16px}
+.stat strong{font-size:25px;display:block;margin-top:7px}
+.small{font-size:12px;color:var(--muted)}
+button{border:0;border-radius:11px;padding:12px 15px;background:var(--blue);color:#101827;font-weight:750;font-size:14px;cursor:pointer}
+button.secondary{background:var(--panel2);color:var(--text)}
+button.danger{background:#512d36;color:#ffd6d6}
+input,select,textarea{width:100%;padding:13px;margin:7px 0 13px;border:1px solid #344052;border-radius:10px;background:#121925;color:var(--text);font-size:15px}
+label{font-size:13px;color:var(--muted)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#171d28;border-top:1px solid #30394a;display:flex;justify-content:space-around;padding:10px 3px max(12px,env(safe-area-inset-bottom));z-index:5}
+nav button{background:none;color:var(--muted);padding:8px 5px;font-size:11px;flex:1}
+nav button.active{color:var(--blue)}
+nav span{display:block;font-size:19px;margin-bottom:4px}
+.page{display:none}.page.active{display:block}
+.item{padding:12px 0;border-bottom:1px solid #30394a}
+.item:last-child{border:0}
+.tag{display:inline-block;background:#263b57;color:#a9ceff;border-radius:20px;padding:5px 9px;font-size:11px}
+.notice{font-size:12px;background:#292d35;padding:12px;border-radius:10px;color:#c4ccd8}
 </style>
 </head>
 <body>
-<div class="shell">
-<header class="top"><div><div class="brand">PUL<span>SE</span></div><div class="eyebrow">Performance & recovery</div></div><div class="status">PERSONLIG TRENING</div></header>
-
-<section id="home" class="section active">
- <div class="hero"><div class="eyebrow accent">Train smarter. Recover better.</div><h1>Bygg fremgang.<br><span class="accent">Ikke jag belastning.</span></h1><p>Få oversikt over trening, dagsform og restitusjon på ett sted.</p><button class="btn" onclick="show('checkin')">Start dagens innsjekk →</button></div>
- <div class="grid">
-  <div class="card"><div class="eyebrow">Treningsøkter</div><div class="metric" id="workoutCount">0</div><div class="muted small">Registrert totalt</div></div>
-  <div class="card"><div class="eyebrow">Innsjekker</div><div class="metric" id="checkCount">0</div><div class="muted small">Dagsform registrert</div></div>
-  <div class="card"><div class="eyebrow">Skader / plager</div><div class="metric" id="injuryCount">0</div><div class="muted small">Aktive registreringer</div></div>
-  <div class="card"><div class="eyebrow">Mål</div><div class="metric" style="font-size:17px" id="goalMetric">Ikke valgt</div><div class="muted small">Fra profilen din</div></div>
- </div>
- <div class="card"><h2>Dagens fokus</h2><p id="dailyFocus" class="muted">Registrer dagsformen din for å få et forslag til dagens fokus.</p></div>
- <div class="card"><h2>Siste aktivitet</h2><div id="recentActivity" class="empty">Ingen aktivitet ennå. Registrer en økt eller innsjekk.</div></div>
-</section>
-
-<section id="training" class="section">
- <div class="eyebrow accent">Plan & logg</div><h1 class="section-title">Trening</h1><p class="muted">Lag en enkel ukeplan og registrer øktene du gjennomfører.</p>
- <div class="card"><h2>Ukeplan</h2><div class="field"><label>Hovedmål</label><select id="planGoal"><option value="styrke">Styrke og generell kapasitet</option><option value="utholdenhet">Utholdenhet</option><option value="idrett">Prestasjon i idrett</option><option value="balanse">Balansert trening</option></select></div><div class="field"><label>Økter per uke</label><select id="planDays"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div><button class="btn" onclick="makePlan()">Lag forslag til ukeplan</button><div id="planOutput" class="muted" style="margin-top:12px"></div></div>
- <div class="card"><h2>Loggfør økt</h2><div class="field"><label>Type økt</label><select id="wType"><option>Styrke</option><option>Håndball / idrett</option><option>Utholdenhet</option><option>Mobilitet</option><option>Restitusjon</option></select></div><div class="field"><label>Varighet (minutter)</label><input id="wDuration" type="number" min="1" max="300" placeholder="F.eks. 60"></div><div class="field"><label>Hvordan opplevdes økten?</label><select id="wEffort"><option>Lett</option><option selected>Middels</option><option>Hard</option></select></div><div class="field"><label>Notater (valgfritt)</label><textarea id="wNotes" placeholder="Hva trente du? Hvordan føltes kroppen?"></textarea></div><button class="btn" onclick="addWorkout()">Lagre økt</button></div>
- <div class="card"><h2>Treningshistorikk</h2><div id="workoutHistory" class="empty">Ingen økter registrert.</div></div>
-</section>
-
-<section id="injuries" class="section">
- <div class="eyebrow accent">Kropp & oversikt</div><h1 class="section-title">Plager</h1><p class="muted">Registrer hvor du kjenner ubehag og hvordan det utvikler seg.</p>
- <div class="notice warn">PULSE kan ikke stille diagnoser. Ved vedvarende, økende eller bekymringsfulle smerter bør du snakke med foresatt og helsepersonell, for eksempel lege eller fysioterapeut. Ikke bruk appen til å presse deg gjennom smerte.</div>
- <div class="card"><h2>Hvor kjenner du det?</h2><div class="bodymap" id="bodymap"></div><div class="field"><label>Intensitet (1–10)</label><input id="painLevel" type="range" min="1" max="10" value="3" oninput="painValue.textContent=this.value"><b id="painValue" class="accent">3</b></div><div class="field"><label>Beskrivelse</label><textarea id="painDesc" placeholder="Når merker du det? Hva gjør det bedre eller verre?"></textarea></div><button class="btn" onclick="addInjury()">Lagre registrering</button></div>
- <div class="card"><h2>Registrerte plager</h2><div id="injuryHistory" class="empty">Ingen registreringer ennå.</div></div>
-</section>
-
-<section id="checkin" class="section">
- <div class="eyebrow accent">Daglig status</div><h1 class="section-title">Dagsform</h1><p class="muted">En rask innsjekk hjelper deg å vurdere belastning og restitusjon.</p>
- <div class="card"><div class="field"><label>Energi</label><select id="energy"><option value="1">Lav</option><option value="2" selected>Middels</option><option value="3">Høy</option></select></div><div class="field"><label>Søvn</label><select id="sleep"><option value="1">Dårlig</option><option value="2" selected>Greit</option><option value="3">God</option></select></div><div class="field"><label>Stølhet</label><select id="soreness"><option value="1">Lite</option><option value="2" selected>Noe</option><option value="3">Mye</option></select></div><div class="field"><label>Smerter akkurat nå?</label><select id="checkPain"><option value="nei">Nei</option><option value="ja">Ja</option></select></div><div class="field"><label>Kommentar (valgfritt)</label><textarea id="checkNotes"></textarea></div><button class="btn" onclick="saveCheckin()">Lagre dagsform</button></div>
- <div id="checkAdvice" class="card hide"></div>
-</section>
-
-<section id="coach" class="section">
- <div class="eyebrow accent">Veiledning</div><h1 class="section-title">PULSE Coach</h1><p class="muted">En enkel, regelbasert veileder som bruker informasjonen du registrerer i denne nettleseren.</p>
- <div class="notice">Dette er ikke en ekte, live AI-modell og gir ikke medisinske vurderinger. Ved smerter eller skade: snakk med foresatt og helsepersonell før du endrer eller starter rehabilitering.</div>
- <div class="chat" id="chat"><div class="bubble bot">Hei! Jeg kan hjelpe deg med å forstå treningsloggen, planlegge en balansert uke og tenke gjennom restitusjon. Hva lurer du på?</div></div>
- <div class="row"><input id="coachInput" aria-label="Skriv til PULSE Coach" placeholder="Skriv et spørsmål..." style="flex:1;min-width:0;background:#0e1316;color:white;border:1px solid var(--line);border-radius:12px;padding:12px" onkeydown="if(event.key==='Enter')askCoach()"><button class="btn" onclick="askCoach()">Send</button></div>
-</section>
-
-<section id="profile" class="section">
- <div class="eyebrow accent">Dine opplysninger</div><h1 class="section-title">Profil</h1><p class="muted">Opplysningene lagres lokalt i nettleseren på denne enheten.</p>
- <div class="card"><div class="field"><label>Navn eller kallenavn</label><input id="pName" placeholder="Valgfritt"></div><div class="field"><label>Alder</label><input id="pAge" type="number" min="13" max="99" placeholder="Alder"></div><div class="field"><label>Idrett / aktivitet</label><input id="pSport" placeholder="F.eks. håndball"></div><div class="field"><label>Erfaringsnivå</label><select id="pLevel"><option>Nybegynner</option><option selected>Viderekommen</option><option>Erfaren</option></select></div><div class="field"><label>Hovedmål</label><select id="pGoal"><option>Generell fysisk form</option><option>Styrke</option><option>Utholdenhet</option><option>Prestasjon i idrett</option><option>Mobilitet og skadeforebygging</option></select></div><div class="field"><label>Hensyn / begrensninger (valgfritt)</label><textarea id="pLimits" placeholder="Skriv bare det som er nødvendig for å tilpasse treningsforslag."></textarea></div><button class="btn" onclick="saveProfile()">Lagre profil</button></div>
- <div class="card"><h2>Personvern og data</h2><p class="muted small">Dataene lagres i nettleserens lokale lagring. De synkroniseres ikke automatisk mellom enheter og er ikke kryptert av denne appen. Ikke registrer sensitive helseopplysninger på en delt enhet.</p><div class="row"><button class="btn secondary" onclick="exportData()">Eksporter data</button><button class="btn secondary" onclick="clearData()">Slett alle data</button></div></div>
-</section>
-<footer>PULSE · TRAIN SMARTER. RECOVER BETTER.</footer>
+<header><div class="logo">PUL<span>SE</span></div><div class="tag">TRAIN • RECOVER • IMPROVE</div></header>
+<main>
+<section id="home" class="page active">
+<div class="hero">
+<div class="tag">YOUR PERFORMANCE HUB</div>
+<h1>Stay consistent.<br>Get stronger.</h1>
+<p>Oversikt over trening, restitusjon og dagsform.</p>
+<button onclick="show('training')">Se treningen →</button>
 </div>
-<nav class="tabs"><div class="tabs-inner">
-<button class="tab active" data-tab="home" onclick="show('home')"><b>⌂</b>Hjem</button>
-<button class="tab" data-tab="training" onclick="show('training')"><b>↗</b>Trening</button>
-<button class="tab" data-tab="injuries" onclick="show('injuries')"><b>＋</b>Plager</button>
-<button class="tab" data-tab="coach" onclick="show('coach')"><b>✳</b>Coach</button>
-<button class="tab" data-tab="profile" onclick="show('profile')"><b>◉</b>Profil</button>
-</div></nav>
+<h2>Din oversikt</h2>
+<div class="grid">
+<div class="stat"><span class="small">Treningsøkter</span><strong id="workCount">0</strong></div>
+<div class="stat"><span class="small">Registrerte plager</span><strong id="painCount">0</strong></div>
+</div>
+<div class="card">
+<h2>Dagens dagsform</h2>
+<p id="todayStatus">Har du registrert dagsformen din i dag?</p>
+<button class="secondary" onclick="show('checkin')">Registrer dagsform</button>
+</div>
+<div class="card">
+<h2>Siste treningsøkt</h2>
+<div id="latest">Ingen treningsøkter registrert ennå.</div>
+</div>
+<div class="notice">PULSE er et verktøy for oversikt og læring. Det stiller ikke diagnoser eller erstatter vurdering fra helsepersonell.</div>
+</section>
+
+<section id="training" class="page">
+<h1>Trening</h1><p>Registrer øktene dine og følg utviklingen over tid.</p>
+<div class="card">
+<h2>Ny treningsøkt</h2>
+<label>Aktivitet</label><input id="activity" placeholder="F.eks. håndball, styrke eller løping">
+<label>Varighet (minutter)</label><input id="duration" type="number" min="1" placeholder="60">
+<label>Opplevd belastning</label>
+<select id="effort"><option value="Lett">Lett</option><option value="Moderat">Moderat</option><option value="Hard">Hard</option></select>
+<label>Notater</label><textarea id="workNote" rows="3" placeholder="Hvordan føltes økten?"></textarea>
+<button onclick="addWorkout()">Lagre treningsøkt</button>
+</div>
+<div class="card"><h2>Treningshistorikk</h2><div id="workouts">Ingen økter ennå.</div></div>
+</section>
+
+<section id="checkin" class="page">
+<h1>Dagsform</h1><p>En enkel daglig sjekk av hvordan kroppen og energien føles.</p>
+<div class="card">
+<label>Energi</label><select id="energy"><option>Lav</option><option selected>Middels</option><option>Høy</option></select>
+<label>Søvn – hvordan sov du?</label><select id="sleep"><option>Dårlig</option><option selected>Greit</option><option>Bra</option></select>
+<label>Stølhet</label><select id="soreness"><option>Ingen</option><option>Litt</option><option>Middels</option><option>Mye</option></select>
+<label>Smerter eller ubehag</label><select id="pain"><option>Ingen</option><option>Litt</option><option>Middels</option><option>Mye</option></select>
+<label>Notat</label><textarea id="dayNote" rows="3" placeholder="Hvordan føler du deg i dag?"></textarea>
+<button onclick="saveCheckin()">Lagre dagsform</button>
+</div>
+<div class="card"><h2>Siste registrering</h2><div id="lastCheckin">Ingen registrering ennå.</div></div>
+</section>
+
+<section id="injuries" class="page">
+<h1>Plager</h1><p>Hold oversikt over smerter og ubehag over tid.</p>
+<div class="card">
+<h2>Registrer en plage</h2>
+<label>Område</label><select id="bodyArea"><option>Fot / ankel</option><option>Legg / skinnebein</option><option>Kne</option><option>Lår</option><option>Hofte</option><option>Rygg</option><option>Skulder</option><option>Arm / albue</option><option>Håndledd / hånd</option><option>Annet</option></select>
+<label>Beskrivelse</label><textarea id="symptom" rows="3" placeholder="Beskriv hva du kjenner på"></textarea>
+<label>Påvirkning på aktivitet</label><select id="impact"><option>Ingen</option><option>Litt</option><option>Middels</option><option>Mye</option></select>
+<button onclick="addPain()">Lagre plage</button>
+</div>
+<div class="card"><h2>Plagehistorikk</h2><div id="pains">Ingen registreringer ennå.</div></div>
+<div class="notice">Ved vedvarende eller økende smerter bør du snakke med en foresatt og helsepersonell. Ved plutselige eller alvorlige symptomer bør du få rask hjelp.</div>
+</section>
+
+<section id="profile" class="page">
+<h1>Profil</h1><p>Tilpass PULSE med informasjon om treningen din.</p>
+<div class="card">
+<label>Navn eller kallenavn</label><input id="name" placeholder="Ditt navn">
+<label>Idrett</label><input id="sport" placeholder="F.eks. håndball">
+<label>Mål</label><textarea id="goal" rows="2" placeholder="Hva ønsker du å utvikle?"></textarea>
+<label>Treningsøkter per uke</label><input id="frequency" type="number" min="0" max="14" placeholder="4">
+<button onclick="saveProfile()">Lagre profil</button>
+</div>
+<div class="card">
+<h2>Dine data</h2>
+<p>Dataene lagres lokalt i nettleseren på denne enheten.</p>
+<button class="secondary" onclick="exportData()">Eksporter data</button>
+<button class="danger" onclick="clearData()" style="margin-top:12px">Slett alle data</button>
+</div>
+</section>
+</main>
+<nav>
+<button class="active" data-page="home" onclick="show('home')"><span>⌂</span>Hjem</button>
+<button data-page="training" onclick="show('training')"><span>◈</span>Trening</button>
+<button data-page="checkin" onclick="show('checkin')"><span>♥</span>Dagsform</button>
+<button data-page="injuries" onclick="show('injuries')"><span>＋</span>Plager</button>
+<button data-page="profile" onclick="show('profile')"><span>◎</span>Profil</button>
+</nav>
 <script>
-const KEY='pulse-private-v1';
-let db=load(),selectedPart='';
-function load(){try{return JSON.parse(localStorage.getItem(KEY))||{profile:{},workouts:[],injuries:[],checks:[],chat:[]}}catch(e){return{profile:{},workouts:[],injuries:[],checks:[],chat:[]}}}
-function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
-function show(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'})}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-const parts=['Hode / nakke','Skulder','Albue','Håndledd','Rygg','Hofte','Lår','Kne','Legg / skinnebein','Ankel','Fot'];
-function init(){bodymap.innerHTML=parts.map(p=>`<button type="button" onclick="selectPart('${p}')" id="part-${parts.indexOf(p)}">${p}</button>`).join('');fillProfile();render();restoreChat()}
-function selectPart(p){selectedPart=p;document.querySelectorAll('.bodymap button').forEach(b=>b.classList.toggle('selected',b.textContent===p))}
-function addWorkout(){let d=Number(wDuration.value);if(!d||d<1){alert('Legg inn varighet først.');return}db.workouts.unshift({type:wType.value,duration:d,effort:wEffort.value,notes:wNotes.value,date:new Date().toISOString()});wDuration.value='';wNotes.value='';save();alert('Økten er lagret.')}
-function addInjury(){if(!selectedPart){alert('Velg et område først.');return}db.injuries.unshift({part:selectedPart,level:Number(painLevel.value),desc:painDesc.value,date:new Date().toISOString()});painDesc.value='';selectedPart='';document.querySelectorAll('.bodymap button').forEach(b=>b.classList.remove('selected'));save();alert('Registreringen er lagret.')}
-function saveCheckin(){let c={energy:Number(energy.value),sleep:Number(sleep.value),soreness:Number(soreness.value),pain:checkPain.value,notes:checkNotes.value,date:new Date().toISOString()};db.checks.unshift(c);checkNotes.value='';save();let advice='Ta hensyn til dagsformen. Velg en aktivitet som kjennes passende, og legg inn pauser.';if(c.pain==='ja')advice='Du har registrert smerter. Ikke press gjennom smerte eller bruk dette forslaget som klarsignal til trening. Snakk med foresatt og helsepersonell ved behov.';else if(c.energy===1||c.sleep===1||c.soreness===3)advice='Dagsformen virker redusert. Vurder roligere aktivitet eller hvile i dag, og prioriter søvn og restitusjon.';else if(c.energy===3&&c.sleep===3&&c.soreness===1)advice='Du rapporterer god dagsform. Følg den planlagte treningen, men øk belastningen gradvis.';checkAdvice.classList.remove('hide');checkAdvice.innerHTML='<h2>Ditt dagsformforslag</h2><p>'+esc(advice)+'</p>'}
-function makePlan(){let n=Number(planDays.value),g=planGoal.value;let names=g==='utholdenhet'?['Rolig kondisjon','Hvile / lett mobilitet','Intervall eller variert kondisjon','Hvile','Rolig kondisjon']:g==='idrett'?['Idrett / teknikk','Styrke for hele kroppen','Hvile / mobilitet','Idrett / ferdigheter','Lett kondisjon']:g==='styrke'?['Styrke helkropp A','Hvile / mobilitet','Styrke helkropp B','Rolig kondisjon','Styrke helkropp C']:['Styrke helkropp','Rolig kondisjon','Mobilitet / hvile','Valgfri aktivitet','Styrke helkropp'];let out=names.slice(0,n).map((x,i)=>`<div class="list"><b>Økt ${i+1}</b><span>${x}</span></div>`).join('');if(db.injuries.length||db.profile.limits)out+='<div class="notice warn">Du har registrert plager eller begrensninger. Dette er bare en generell ukeplan, ikke en tilpasset rehab- eller behandlingsplan. Avklar trening med kvalifisert helsepersonell.</div>';planOutput.innerHTML=out}
-function saveProfile(){db.profile={name:pName.value,age:pAge.value,sport:pSport.value,level:pLevel.value,goal:pGoal.value,limits:pLimits.value};save();alert('Profilen er lagret.')}
-function fillProfile(){let p=db.profile||{};pName.value=p.name||'';pAge.value=p.age||'';pSport.value=p.sport||'';pLevel.value=p.level||'Viderekommen';pGoal.value=p.goal||'Generell fysisk form';pLimits.value=p.limits||'';goalMetric.textContent=p.goal||'Ikke valgt'}
-function render(){workoutCount.textContent=db.workouts.length;checkCount.textContent=db.checks.length;injuryCount.textContent=db.injuries.length;goalMetric.textContent=db.profile.goal||'Ikke valgt';let latest=db.checks[0];dailyFocus.textContent=!latest?'Registrer dagsformen din for å få et forslag til dagens fokus.':latest.pain==='ja'?'Du har meldt om smerter. Prioriter trygg vurdering fremfor å presse treningen.':latest.energy===1||latest.sleep===1||latest.soreness===3?'Vurder en roligere dag og prioriter restitusjon.':'Følg planen med kontrollert belastning og pauser.';recentActivity.innerHTML=db.workouts.length?db.workouts.slice(0,3).map(w=>`<div class="list"><span><b>${esc(w.type)}</b><br><small class="muted">${new Date(w.date).toLocaleDateString('no-NO')} · ${w.duration} min</small></span><span>${esc(w.effort)}</span></div>`).join(''):'Ingen aktivitet ennå. Registrer en økt eller innsjekk.';workoutHistory.innerHTML=db.workouts.length?db.workouts.map(w=>`<div class="list"><span><b>${esc(w.type)}</b><br><small class="muted">${new Date(w.date).toLocaleString('no-NO')} · ${w.duration} min</small>${w.notes?`<br><small class="muted">${esc(w.notes)}</small>`:''}</span><span class="pill">${esc(w.effort)}</span></div>`).join(''):'Ingen økter registrert.';injuryHistory.innerHTML=db.injuries.length?db.injuries.map(i=>`<div class="list"><span><b>${esc(i.part)}</b><br><small class="muted">${new Date(i.date).toLocaleString('no-NO')} · Intensitet ${i.level}/10</small><br><small>${esc(i.desc)}</small></span></div>`).join(''):'Ingen registreringer ennå.'}
-function coachReply(q){let s=q.toLowerCase();if(/diagnos|hva feiler|hva er skad/.test(s))return'Jeg kan ikke stille diagnose eller avgjøre hva en skade skyldes. Snakk med foresatt og lege eller fysioterapeut, særlig hvis plagene vedvarer eller blir verre.';if(/vondt|smerte|skade|skinnebein|legg|kne|ankel/.test(s))return'Smerter er et signal du bør ta på alvor. Ikke press gjennom smerte eller start rehabilitering basert på en chat. Fortell en foresatt og få råd fra lege eller fysioterapeut. Ved plutselige eller alvorlige symptomer bør du få rask medisinsk hjelp.';if(/plan|uke|trene|trening/.test(s))return`Jeg ser ${db.workouts.length} registrerte økter og ${db.injuries.length} registreringer av plager. En god plan balanserer idrett, styrke, kondisjon og restitusjon. Hva du tåler, dagsform og eventuelle plager må styre belastningen.`;if(/søvn|hvile|restit|sliten/.test(s))return'Søvn, nok mat, væske og rolige dager er en viktig del av treningen. Hvis du er uvanlig sliten over tid, reduser belastningen og snakk med en voksen du stoler på.';if(/historikk|fremgang|økter/.test(s))return`I loggen din ligger ${db.workouts.length} treningsøkter, ${db.checks.length} dagsform-innsjekker og ${db.injuries.length} registreringer av plager. Se historikken under Trening og Plager for detaljene.`;return'Jeg kan hjelpe med treningsplanlegging, restitusjon og å oppsummere loggen din. Jeg er en enkel regelbasert veileder, ikke en live AI eller helsepersonell. Prøv å spørre om treningsloggen, ukeplan eller restitusjon.'}
-function appendChat(role,msg){let div=document.createElement('div');div.className='bubble '+(role==='user'?'user':'bot');div.textContent=msg;chat.appendChild(div);chat.scrollTop=chat.scrollHeight}
-function restoreChat(){db.chat.forEach(m=>appendChat(m.role,m.text))}
-function askCoach(){let q=coachInput.value.trim();if(!q)return;coachInput.value='';db.chat.push({role:'user',text:q});appendChat('user',q);let a=coachReply(q);db.chat.push({role:'bot',text:a});appendChat('bot',a);localStorage.setItem(KEY,JSON.stringify(db))}
-function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='pulse-data.json';a.click();URL.revokeObjectURL(url)}
-function clearData(){if(confirm('Er du sikker på at du vil slette alle PULSE-data fra denne nettleseren?')){localStorage.removeItem(KEY);db=load();location.reload()}}
-init();
+const key='pulse-local-private-v1';
+let data={workouts:[],pains:[],checkins:[],profile:{}};
+try{data={...data,...JSON.parse(localStorage.getItem(key)||'{}')}}catch(e){}
+function save(){localStorage.setItem(key,JSON.stringify(data));render()}
+function show(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+window.scrollTo(0,0)
+}
+function addWorkout(){
+let activity=document.getElementById('activity').value.trim(),duration=Number(document.getElementById('duration').value);
+if(!activity||duration<1){alert('Fyll inn aktivitet og varighet.');return}
+data.workouts.unshift({activity,duration,effort:document.getElementById('effort').value,note:document.getElementById('workNote').value,date:new Date().toLocaleDateString('no-NO')});
+['activity','duration','workNote'].forEach(id=>document.getElementById(id).value='');save()
+}
+function addPain(){
+if(!document.getElementById('symptom').value.trim()){alert('Skriv en kort beskrivelse først.');return}
+data.pains.unshift({area:document.getElementById('bodyArea').value,symptom:document.getElementById('symptom').value,impact:document.getElementById('impact').value,date:new Date().toLocaleDateString('no-NO')});
+document.getElementById('symptom').value='';save()
+}
+function saveCheckin(){
+data.checkins.unshift({energy:document.getElementById('energy').value,sleep:document.getElementById('sleep').value,soreness:document.getElementById('soreness').value,pain:document.getElementById('pain').value,note:document.getElementById('dayNote').value,date:new Date().toLocaleDateString('no-NO')});
+document.getElementById('dayNote').value='';save()
+}
+function saveProfile(){
+data.profile={name:document.getElementById('name').value,sport:document.getElementById('sport').value,goal:document.getElementById('goal').value,frequency:document.getElementById('frequency').value};save();alert('Profil lagret!')
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+document.getElementById('workCount').textContent=data.workouts.length;
+document.getElementById('painCount').textContent=data.pains.length;
+document.getElementById('latest').innerHTML=data.workouts.length?`<b>${esc(data.workouts[0].activity)}</b><br>${data.workouts[0].date} · ${data.workouts[0].duration} min`:'Ingen treningsøkter registrert ennå.';
+document.getElementById('workouts').innerHTML=data.workouts.length?data.workouts.map(w=>`<div class="item"><b>${esc(w.activity)}</b><br><span class="small">${w.date} · ${w.duration} min · ${w.effort}</span><p>${esc(w.note||'')}</p></div>`).join(''):'Ingen økter ennå.';
+document.getElementById('pains').innerHTML=data.pains.length?data.pains.map(p=>`<div class="item"><b>${esc(p.area)}</b><br><span class="small">${p.date} · Påvirkning: ${p.impact}</span><p>${esc(p.symptom)}</p></div>`).join(''):'Ingen registreringer ennå.';
+document.getElementById('lastCheckin').innerHTML=data.checkins.length?`<b>${data.checkins[0].date}</b><p>Energi: ${data.checkins[0].energy} · Søvn: ${data.checkins[0].sleep}<br>Stølhet: ${data.checkins[0].soreness} · Ubehag: ${data.checkins[0].pain}</p>${esc(data.checkins[0].note||'')}`:'Ingen registrering ennå.';
+document.getElementById('todayStatus').textContent=data.checkins.length?'Siste registrering: '+data.checkins[0].date:'Du har ikke registrert dagsformen ennå.';
+document.getElementById('name').value=data.profile.name||'';
+document.getElementById('sport').value=data.profile.sport||'';
+document.getElementById('goal').value=data.profile.goal||'';
+document.getElementById('frequency').value=data.profile.frequency||''
+}
+function exportData(){
+let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='pulse-data.json';a.click();URL.revokeObjectURL(url)
+}
+function clearData(){
+if(confirm('Er du sikker på at du vil slette alle PULSE-data?')){localStorage.removeItem(key);data={workouts:[],pains:[],checkins:[],profile:{}};render()}
+}
+render();
 </script>
 </body>
 </html>
+
